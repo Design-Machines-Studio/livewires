@@ -17,7 +17,7 @@
  * @example
  * <ul class="attachment-list" role="list" aria-label="Files">
  *   <li class="attachment-card">
- *     <span class="attachment-card-icon" aria-hidden="true"><svg class="icon">…</svg></span>
+ *     <span class="attachment-card-icon" aria-hidden="true"><svg class="icon"><use href="…#file-pdf"/></svg></span>
  *     <span class="attachment-card-text">
  *       <a class="attachment-card-name attachment-card-link" href="…" download>Budget.pdf</a>
  *       <span class="attachment-card-meta"><span>PDF</span><span>1.4 MB</span></span>

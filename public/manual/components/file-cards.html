@@ -21,26 +21,27 @@
   <header>
     <h2>Posted files</h2>
     <p>Files under a message. The name is the download link and its target covers the card, so the whole card downloads the file. Long names end in an ellipsis; the full name stays in <code>title</code>. Cards wrap onto new rows.</p>
+    <p>Use the Phosphor file icon for the type, such as <code>file-pdf</code>, <code>file-doc</code>, <code>file-xls</code>, <code>file-csv</code>, <code>file-zip</code> or <code>file-image</code>. Use <code>file</code> when no type icon fits.</p>
     <popup-dialog title="Posted files HTML">
       <p><a href="#" class="text-sm">Code</a></p>
       <div slot="body">
         <pre><code>&lt;ul class="attachment-list" role="list" aria-label="Files"&gt;
     &lt;li class="attachment-card"&gt;
-      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#file-arrow-down"/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#file-pdf"/&gt;&lt;/svg&gt;&lt;/span&gt;
       &lt;span class="attachment-card-text"&gt;
         &lt;a class="attachment-card-name attachment-card-link" href="#" download="Budget 2027.pdf" title="Budget 2027.pdf"&gt;Budget 2027.pdf&lt;/a&gt;
         &lt;span class="attachment-card-meta"&gt;&lt;span&gt;PDF&lt;/span&gt;&lt;span&gt;1.4 MB&lt;/span&gt;&lt;/span&gt;
       &lt;/span&gt;
     &lt;/li&gt;
     &lt;li class="attachment-card"&gt;
-      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#file-arrow-down"/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#file-xls"/&gt;&lt;/svg&gt;&lt;/span&gt;
       &lt;span class="attachment-card-text"&gt;
         &lt;a class="attachment-card-name attachment-card-link" href="#" download="Membership roster with emergency contacts and dietary notes.xlsx" title="Membership roster with emergency contacts and dietary notes.xlsx"&gt;Membership roster with emergency contacts and dietary notes.xlsx&lt;/a&gt;
         &lt;span class="attachment-card-meta"&gt;&lt;span&gt;Excel spreadsheet&lt;/span&gt;&lt;span&gt;220 KB&lt;/span&gt;&lt;/span&gt;
       &lt;/span&gt;
     &lt;/li&gt;
     &lt;li class="attachment-card"&gt;
-      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#file-arrow-down"/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#file-png"/&gt;&lt;/svg&gt;&lt;/span&gt;
       &lt;span class="attachment-card-text"&gt;
         &lt;a class="attachment-card-name attachment-card-link" href="#" download="Site plan.png" title="Site plan.png"&gt;Site plan.png&lt;/a&gt;
         &lt;span class="attachment-card-meta"&gt;&lt;span&gt;PNG image&lt;/span&gt;&lt;span&gt;3.8 MB&lt;/span&gt;&lt;/span&gt;
@@ -52,21 +53,21 @@
   </header>
   <ul class="attachment-list" role="list" aria-label="Files">
     <li class="attachment-card">
-      <span class="attachment-card-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#file-arrow-down"/></svg></span>
+      <span class="attachment-card-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#file-pdf"/></svg></span>
       <span class="attachment-card-text">
         <a class="attachment-card-name attachment-card-link" href="#" download="Budget 2027.pdf" title="Budget 2027.pdf">Budget 2027.pdf</a>
         <span class="attachment-card-meta"><span>PDF</span><span>1.4 MB</span></span>
       </span>
     </li>
     <li class="attachment-card">
-      <span class="attachment-card-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#file-arrow-down"/></svg></span>
+      <span class="attachment-card-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#file-xls"/></svg></span>
       <span class="attachment-card-text">
         <a class="attachment-card-name attachment-card-link" href="#" download="Membership roster with emergency contacts and dietary notes.xlsx" title="Membership roster with emergency contacts and dietary notes.xlsx">Membership roster with emergency contacts and dietary notes.xlsx</a>
         <span class="attachment-card-meta"><span>Excel spreadsheet</span><span>220 KB</span></span>
       </span>
     </li>
     <li class="attachment-card">
-      <span class="attachment-card-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#file-arrow-down"/></svg></span>
+      <span class="attachment-card-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#file-png"/></svg></span>
       <span class="attachment-card-text">
         <a class="attachment-card-name attachment-card-link" href="#" download="Site plan.png" title="Site plan.png">Site plan.png</a>
         <span class="attachment-card-meta"><span>PNG image</span><span>3.8 MB</span></span>
@@ -104,7 +105,7 @@
       &lt;/span&gt;
     &lt;/li&gt;
     &lt;li class="attachment-card" data-attachment-state="ready"&gt;
-      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#file"/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#file-csv"/&gt;&lt;/svg&gt;&lt;/span&gt;
       &lt;span class="attachment-card-text"&gt;
         &lt;span class="attachment-card-name" title="extra notes.csv"&gt;extra notes.csv&lt;/span&gt;
         &lt;span class="attachment-card-meta"&gt;&lt;span&gt;CSV&lt;/span&gt;&lt;span&gt;8 bytes&lt;/span&gt;&lt;/span&gt;
@@ -114,7 +115,7 @@
       &lt;/span&gt;
     &lt;/li&gt;
     &lt;li class="attachment-card" data-attachment-state="failed"&gt;
-      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#file"/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#file-image"/&gt;&lt;/svg&gt;&lt;/span&gt;
       &lt;span class="attachment-card-text"&gt;
         &lt;span class="attachment-card-name" title="Board photo.tiff"&gt;Board photo.tiff&lt;/span&gt;
         &lt;span class="attachment-card-meta"&gt;&lt;span&gt;Too large&lt;/span&gt;&lt;span&gt;20 MB max&lt;/span&gt;&lt;/span&gt;
@@ -158,7 +159,7 @@
       </span>
     </li>
     <li class="attachment-card" data-attachment-state="ready">
-      <span class="attachment-card-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#file"/></svg></span>
+      <span class="attachment-card-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#file-csv"/></svg></span>
       <span class="attachment-card-text">
         <span class="attachment-card-name" title="extra notes.csv">extra notes.csv</span>
         <span class="attachment-card-meta"><span>CSV</span><span>8 bytes</span></span>
@@ -168,7 +169,7 @@
       </span>
     </li>
     <li class="attachment-card" data-attachment-state="failed">
-      <span class="attachment-card-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#file"/></svg></span>
+      <span class="attachment-card-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#file-image"/></svg></span>
       <span class="attachment-card-text">
         <span class="attachment-card-name" title="Board photo.tiff">Board photo.tiff</span>
         <span class="attachment-card-meta"><span>Too large</span><span>20 MB max</span></span>
@@ -192,7 +193,7 @@
   &lt;h3 id="files-box-heading" class="text-base"&gt;Files&lt;/h3&gt;
   &lt;ul class="attachment-list attachment-list--stacked" role="list" aria-label="Files"&gt;
     &lt;li class="attachment-card"&gt;
-      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#file-arrow-down"/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#file-pdf"/&gt;&lt;/svg&gt;&lt;/span&gt;
       &lt;span class="attachment-card-text"&gt;
         &lt;a class="attachment-card-name attachment-card-link" href="#" download="Budget 2027.pdf" title="Budget 2027.pdf"&gt;Budget 2027.pdf&lt;/a&gt;
         &lt;span class="attachment-card-meta"&gt;&lt;span&gt;PDF&lt;/span&gt;&lt;span&gt;1.4 MB&lt;/span&gt;&lt;/span&gt;
@@ -202,7 +203,7 @@
       &lt;/span&gt;
     &lt;/li&gt;
     &lt;li class="attachment-card"&gt;
-      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#file-arrow-down"/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#file-xls"/&gt;&lt;/svg&gt;&lt;/span&gt;
       &lt;span class="attachment-card-text"&gt;
         &lt;a class="attachment-card-name attachment-card-link" href="#" download="Membership roster.xlsx" title="Membership roster.xlsx"&gt;Membership roster.xlsx&lt;/a&gt;
         &lt;span class="attachment-card-meta"&gt;&lt;span&gt;Excel spreadsheet&lt;/span&gt;&lt;span&gt;220 KB&lt;/span&gt;&lt;/span&gt;
@@ -230,7 +231,7 @@
   <h3 id="files-box-heading" class="text-base">Files</h3>
   <ul class="attachment-list attachment-list--stacked" role="list" aria-label="Files">
     <li class="attachment-card">
-      <span class="attachment-card-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#file-arrow-down"/></svg></span>
+      <span class="attachment-card-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#file-pdf"/></svg></span>
       <span class="attachment-card-text">
         <a class="attachment-card-name attachment-card-link" href="#" download="Budget 2027.pdf" title="Budget 2027.pdf">Budget 2027.pdf</a>
         <span class="attachment-card-meta"><span>PDF</span><span>1.4 MB</span></span>
@@ -240,7 +241,7 @@
       </span>
     </li>
     <li class="attachment-card">
-      <span class="attachment-card-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#file-arrow-down"/></svg></span>
+      <span class="attachment-card-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#file-xls"/></svg></span>
       <span class="attachment-card-text">
         <a class="attachment-card-name attachment-card-link" href="#" download="Membership roster.xlsx" title="Membership roster.xlsx">Membership roster.xlsx</a>
         <span class="attachment-card-meta"><span>Excel spreadsheet</span><span>220 KB</span></span>
