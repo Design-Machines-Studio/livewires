@@ -1,0 +1,175 @@
+/**
+ * Attachments (file cards)
+ *
+ * A file card shows a file icon, the name on one line, its type and size,
+ * and optional actions. While a file uploads, the icon is the Torque loader
+ * (see loader.css) and the meta line carries the progress in words.
+ *
+ *   .attachment-list             Cards that wrap in a row, e.g. under a message.
+ *   .attachment-list--stacked    Full-width cards down a narrow box or sidebar.
+ *   .attachment-card             One file. State in data-attachment-state:
+ *                                queued, uploading, ready (default) or failed.
+ *   .markdown-file-removed       A removed file's name in running text.
+ *
+ * A posted card's .attachment-card-link covers the whole card, so the card
+ * is one download target. Actions sit above it.
+ *
+ * @example
+ * <ul class="attachment-list" role="list" aria-label="Files">
+ *   <li class="attachment-card">
+ *     <span class="attachment-card-icon" aria-hidden="true"><svg class="icon"><use href="…#file-pdf"/></svg></span>
+ *     <span class="attachment-card-text">
+ *       <a class="attachment-card-name attachment-card-link" href="…" download>Budget.pdf</a>
+ *       <span class="attachment-card-meta"><span>PDF</span><span>1.4 MB</span></span>
+ *     </span>
+ *   </li>
+ * </ul>
+ */
+
+@layer components {
+  .attachment-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--line-025);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &[hidden] { display: none; }
+  }
+
+  .attachment-list--stacked {
+    flex-direction: column;
+
+    & .attachment-card {
+      inline-size: 100%;
+    }
+  }
+
+  .attachment-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--line-025);
+    inline-size: min(100%, calc(var(--line) * 12));
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--line-0125) var(--line-025);
+    border: var(--line-1px) solid var(--color-border-muted);
+    border-radius: var(--radius-normal);
+    background: var(--color-subtle);
+
+    &[data-attachment-state="failed"] {
+      border-color: var(--color-error);
+    }
+
+    &:has(.attachment-card-link:focus-visible) {
+      outline: var(--focus-ring-width) solid var(--focus-ring-color, var(--color-muted));
+      outline-offset: var(--focus-ring-offset);
+    }
+  }
+
+  .attachment-card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: calc(var(--line) * 1.25);
+    block-size: calc(var(--line) * 1.25);
+    font-size: calc(var(--line) * 0.9);
+    color: var(--color-muted);
+
+    & .icon {
+      inline-size: 1em;
+      block-size: 1em;
+    }
+
+    & .loader--torque {
+      --loader-track: color-mix(in srgb, currentColor 30%, transparent);
+    }
+  }
+
+  .attachment-card-text {
+    display: grid;
+    min-inline-size: 0;
+  }
+
+  .attachment-card-name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: var(--text-sm);
+    line-height: var(--line-height-sm);
+  }
+
+  /* A posted card is one download target: the link covers the card.
+     Two classes so prose link underlines do not reach it. */
+  .attachment-card .attachment-card-link {
+    color: inherit;
+    text-decoration: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    /* The card draws the ring around the whole target. */
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  .attachment-card-meta {
+    font-size: var(--text-xs);
+    line-height: var(--line-height-xs);
+    color: var(--color-muted);
+
+    /* A dot between parts, read as a pause by screen readers. */
+    & > span + span::before {
+      content: "·";
+      content: "·" / ",";
+      margin-inline: 0.35em;
+    }
+  }
+
+  .attachment-card[data-attachment-state="failed"] .attachment-card-meta {
+    color: var(--color-error);
+  }
+
+  /* Actions sit above the card's download target. */
+  .attachment-card-actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--line-0125);
+    margin: 0;
+
+    & .button {
+      min-block-size: var(--touch-target-min);
+      min-inline-size: var(--touch-target-min);
+    }
+
+    & .button--icon {
+      padding: 0;
+    }
+  }
+
+  /* A removed file's placeholder in running text: muted, italic, not a link. */
+  .markdown-file-removed {
+    color: var(--color-muted);
+    font-style: italic;
+    text-decoration: none;
+  }
+
+  @media (forced-colors: active) {
+    .attachment-card-icon .loader--torque {
+      --loader-track: GrayText;
+    }
+  }
+}

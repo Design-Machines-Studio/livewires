@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File cards – Live Wires</title>
+  <script type="module" src="/dist/main.js"></script>
+  <html-include src="/_includes/head.html"></html-include>
+</head>
+<body class="scheme-default pg-components pg-components-file-cards">
+<html-include src="../_includes/header.html"></html-include>
+<main class="main sidebar" id="main">
+  <html-include class="bg-subtle" src="../_includes/nav-components.html"></html-include>
+  <article class="prose">
+    <header class="section scheme-dark">
+      <h1>File cards</h1>
+      <p class="lead">Attached files as small cards: a file icon, the name, its type and size, and actions. Upload progress uses the Torque loader.</p>
+    </header>
+
+<section class="section stack" id="posted">
+  <header>
+    <h2>Posted files</h2>
+    <p>Files under a message. The name is the download link and its target covers the card, so the whole card downloads the file. Long names end in an ellipsis; the full name stays in <code>title</code>. Cards wrap onto new rows.</p>
+    <p>Use the Phosphor file icon for the type, such as <code>file-pdf</code>, <code>file-doc</code>, <code>file-xls</code>, <code>file-csv</code>, <code>file-zip</code> or <code>file-image</code>. Use <code>file</code> when no type icon fits.</p>
+    <popup-dialog title="Posted files HTML">
+      <p><a href="#" class="text-sm">Code</a></p>
+      <div slot="body">
+        <pre><code>&lt;ul class="attachment-list" role="list" aria-label="Files"&gt;
+    &lt;li class="attachment-card"&gt;
+      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#file-pdf"/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class="attachment-card-text"&gt;
+        &lt;a class="attachment-card-name attachment-card-link" href="#" download="Budget 2027.pdf" title="Budget 2027.pdf"&gt;Budget 2027.pdf&lt;/a&gt;
+        &lt;span class="attachment-card-meta"&gt;&lt;span&gt;PDF&lt;/span&gt;&lt;span&gt;1.4 MB&lt;/span&gt;&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="attachment-card"&gt;
+      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#file-xls"/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class="attachment-card-text"&gt;
+        &lt;a class="attachment-card-name attachment-card-link" href="#" download="Membership roster with emergency contacts and dietary notes.xlsx" title="Membership roster with emergency contacts and dietary notes.xlsx"&gt;Membership roster with emergency contacts and dietary notes.xlsx&lt;/a&gt;
+        &lt;span class="attachment-card-meta"&gt;&lt;span&gt;Excel spreadsheet&lt;/span&gt;&lt;span&gt;220 KB&lt;/span&gt;&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="attachment-card"&gt;
+      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#file-png"/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class="attachment-card-text"&gt;
+        &lt;a class="attachment-card-name attachment-card-link" href="#" download="Site plan.png" title="Site plan.png"&gt;Site plan.png&lt;/a&gt;
+        &lt;span class="attachment-card-meta"&gt;&lt;span&gt;PNG image&lt;/span&gt;&lt;span&gt;3.8 MB&lt;/span&gt;&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;</code></pre>
+      </div>
+    </popup-dialog>
+  </header>
+  <ul class="attachment-list" role="list" aria-label="Files">
+    <li class="attachment-card">
+      <span class="attachment-card-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#file-pdf"/></svg></span>
+      <span class="attachment-card-text">
+        <a class="attachment-card-name attachment-card-link" href="#" download="Budget 2027.pdf" title="Budget 2027.pdf">Budget 2027.pdf</a>
+        <span class="attachment-card-meta"><span>PDF</span><span>1.4 MB</span></span>
+      </span>
+    </li>
+    <li class="attachment-card">
+      <span class="attachment-card-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#file-xls"/></svg></span>
+      <span class="attachment-card-text">
+        <a class="attachment-card-name attachment-card-link" href="#" download="Membership roster with emergency contacts and dietary notes.xlsx" title="Membership roster with emergency contacts and dietary notes.xlsx">Membership roster with emergency contacts and dietary notes.xlsx</a>
+        <span class="attachment-card-meta"><span>Excel spreadsheet</span><span>220 KB</span></span>
+      </span>
+    </li>
+    <li class="attachment-card">
+      <span class="attachment-card-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#file-png"/></svg></span>
+      <span class="attachment-card-text">
+        <a class="attachment-card-name attachment-card-link" href="#" download="Site plan.png" title="Site plan.png">Site plan.png</a>
+        <span class="attachment-card-meta"><span>PNG image</span><span>3.8 MB</span></span>
+      </span>
+    </li>
+  </ul>
+</section>
+
+<section class="section stack" id="states">
+  <header>
+    <h2>Upload states</h2>
+    <p>Set <code>data-attachment-state</code> to <code>queued</code>, <code>uploading</code>, <code>ready</code> or <code>failed</code>. While a file is queued or uploading, the icon is the <a href="/manual/components/loaders.html">Torque loader</a> with <code>--p</code> from 0 to 1, and the meta line says the progress in words. A failed card shows the error in the error colour, with Retry and Remove.</p>
+    <popup-dialog title="Upload states HTML">
+      <p><a href="#" class="text-sm">Code</a></p>
+      <div slot="body">
+        <pre><code>&lt;ul class="attachment-list" role="list" aria-label="Attached files"&gt;
+    &lt;li class="attachment-card" data-attachment-state="queued" aria-busy="true"&gt;
+      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="loader loader--torque" style="--p: 0;" data-state="pending" viewBox="-240 -240 480 480" aria-hidden="true" focusable="false"&gt;…&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class="attachment-card-text"&gt;
+        &lt;span class="attachment-card-name" title="Minutes March.docx"&gt;Minutes March.docx&lt;/span&gt;
+        &lt;span class="attachment-card-meta"&gt;&lt;span&gt;Waiting&lt;/span&gt;&lt;span&gt;48 KB&lt;/span&gt;&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span class="attachment-card-actions"&gt;
+        &lt;button class="button button--ghost button--icon attachment-card-remove" type="button" aria-label="Remove Minutes March.docx"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#trash"/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="attachment-card" data-attachment-state="uploading" aria-busy="true"&gt;
+      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="loader loader--torque" style="--p: 0.3;" data-state="pending" viewBox="-240 -240 480 480" aria-hidden="true" focusable="false"&gt;…&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class="attachment-card-text"&gt;
+        &lt;span class="attachment-card-name" title="Annual report 2026 final final.pdf"&gt;Annual report 2026 final final.pdf&lt;/span&gt;
+        &lt;span class="attachment-card-meta"&gt;&lt;span&gt;Uploading 30%&lt;/span&gt;&lt;span&gt;12.6 MB&lt;/span&gt;&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span class="attachment-card-actions"&gt;
+        &lt;button class="button button--ghost button--icon attachment-card-remove" type="button" aria-label="Remove Annual report 2026 final final.pdf"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#trash"/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="attachment-card" data-attachment-state="ready"&gt;
+      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#file-csv"/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class="attachment-card-text"&gt;
+        &lt;span class="attachment-card-name" title="extra notes.csv"&gt;extra notes.csv&lt;/span&gt;
+        &lt;span class="attachment-card-meta"&gt;&lt;span&gt;CSV&lt;/span&gt;&lt;span&gt;8 bytes&lt;/span&gt;&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span class="attachment-card-actions"&gt;
+        &lt;button class="button button--ghost button--icon attachment-card-remove" type="button" aria-label="Remove extra notes.csv"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#trash"/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="attachment-card" data-attachment-state="failed"&gt;
+      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#file-image"/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class="attachment-card-text"&gt;
+        &lt;span class="attachment-card-name" title="Board photo.tiff"&gt;Board photo.tiff&lt;/span&gt;
+        &lt;span class="attachment-card-meta"&gt;&lt;span&gt;Too large&lt;/span&gt;&lt;span&gt;20 MB max&lt;/span&gt;&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span class="attachment-card-actions"&gt;
+        &lt;button class="button button--small button--ghost" type="button" aria-label="Retry Board photo.tiff"&gt;Retry&lt;/button&gt;
+        &lt;button class="button button--ghost button--icon attachment-card-remove" type="button" aria-label="Remove Board photo.tiff"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#trash"/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;/span&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;</code></pre>
+      </div>
+    </popup-dialog>
+  </header>
+  <ul class="attachment-list" role="list" aria-label="Attached files">
+    <li class="attachment-card" data-attachment-state="queued" aria-busy="true">
+      <span class="attachment-card-icon" aria-hidden="true"><svg class="loader loader--torque" style="--p: 0;" data-state="pending" viewBox="-240 -240 480 480" aria-hidden="true" focusable="false">
+        <path class="track" fill-rule="evenodd" d="M210 0A210 210 0 1 0 -210 0A210 210 0 1 0 210 0ZM115 0A115 115 0 1 0 -115 0A115 115 0 1 0 115 0Z"/>
+        <circle class="fill" r="162.5" stroke-width="95" transform="rotate(-90)"/>
+        <path class="head" fill-rule="evenodd" d="M98 0A98 98 0 1 0 -98 0A98 98 0 1 0 98 0ZM-9.8 -58.8L9.8 -58.8L9.8 -9.8L58.8 -9.8L58.8 9.8L9.8 9.8L9.8 58.8L-9.8 58.8L-9.8 9.8L-58.8 9.8L-58.8 -9.8L-9.8 -9.8Z"/>
+      </svg></span>
+      <span class="attachment-card-text">
+        <span class="attachment-card-name" title="Minutes March.docx">Minutes March.docx</span>
+        <span class="attachment-card-meta"><span>Waiting</span><span>48 KB</span></span>
+      </span>
+      <span class="attachment-card-actions">
+        <button class="button button--ghost button--icon attachment-card-remove" type="button" aria-label="Remove Minutes March.docx"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#trash"/></svg></button>
+      </span>
+    </li>
+    <li class="attachment-card" data-attachment-state="uploading" aria-busy="true">
+      <span class="attachment-card-icon" aria-hidden="true"><svg class="loader loader--torque" style="--p: 0.3;" data-state="pending" viewBox="-240 -240 480 480" aria-hidden="true" focusable="false">
+        <path class="track" fill-rule="evenodd" d="M210 0A210 210 0 1 0 -210 0A210 210 0 1 0 210 0ZM115 0A115 115 0 1 0 -115 0A115 115 0 1 0 115 0Z"/>
+        <circle class="fill" r="162.5" stroke-width="95" transform="rotate(-90)"/>
+        <path class="head" fill-rule="evenodd" d="M98 0A98 98 0 1 0 -98 0A98 98 0 1 0 98 0ZM-9.8 -58.8L9.8 -58.8L9.8 -9.8L58.8 -9.8L58.8 9.8L9.8 9.8L9.8 58.8L-9.8 58.8L-9.8 9.8L-58.8 9.8L-58.8 -9.8L-9.8 -9.8Z"/>
+      </svg></span>
+      <span class="attachment-card-text">
+        <span class="attachment-card-name" title="Annual report 2026 final final.pdf">Annual report 2026 final final.pdf</span>
+        <span class="attachment-card-meta"><span>Uploading 30%</span><span>12.6 MB</span></span>
+      </span>
+      <span class="attachment-card-actions">
+        <button class="button button--ghost button--icon attachment-card-remove" type="button" aria-label="Remove Annual report 2026 final final.pdf"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#trash"/></svg></button>
+      </span>
+    </li>
+    <li class="attachment-card" data-attachment-state="ready">
+      <span class="attachment-card-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#file-csv"/></svg></span>
+      <span class="attachment-card-text">
+        <span class="attachment-card-name" title="extra notes.csv">extra notes.csv</span>
+        <span class="attachment-card-meta"><span>CSV</span><span>8 bytes</span></span>
+      </span>
+      <span class="attachment-card-actions">
+        <button class="button button--ghost button--icon attachment-card-remove" type="button" aria-label="Remove extra notes.csv"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#trash"/></svg></button>
+      </span>
+    </li>
+    <li class="attachment-card" data-attachment-state="failed">
+      <span class="attachment-card-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#file-image"/></svg></span>
+      <span class="attachment-card-text">
+        <span class="attachment-card-name" title="Board photo.tiff">Board photo.tiff</span>
+        <span class="attachment-card-meta"><span>Too large</span><span>20 MB max</span></span>
+      </span>
+      <span class="attachment-card-actions">
+        <button class="button button--small button--ghost" type="button" aria-label="Retry Board photo.tiff">Retry</button>
+        <button class="button button--ghost button--icon attachment-card-remove" type="button" aria-label="Remove Board photo.tiff"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#trash"/></svg></button>
+      </span>
+    </li>
+  </ul>
+</section>
+
+<section class="section stack" id="stacked">
+  <header>
+    <h2>Stacked list</h2>
+    <p>Add <code>.attachment-list--stacked</code> for a narrow box or sidebar. Cards fill the width, one per row. A posted card can carry a Remove action; actions sit above the download target.</p>
+    <popup-dialog title="Stacked list HTML">
+      <p><a href="#" class="text-sm">Code</a></p>
+      <div slot="body">
+        <pre><code>&lt;section class="box bg-subtle stack max-w-sm" aria-labelledby="files-box-heading"&gt;
+  &lt;h3 id="files-box-heading" class="text-base"&gt;Files&lt;/h3&gt;
+  &lt;ul class="attachment-list attachment-list--stacked" role="list" aria-label="Files"&gt;
+    &lt;li class="attachment-card"&gt;
+      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#file-pdf"/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class="attachment-card-text"&gt;
+        &lt;a class="attachment-card-name attachment-card-link" href="#" download="Budget 2027.pdf" title="Budget 2027.pdf"&gt;Budget 2027.pdf&lt;/a&gt;
+        &lt;span class="attachment-card-meta"&gt;&lt;span&gt;PDF&lt;/span&gt;&lt;span&gt;1.4 MB&lt;/span&gt;&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span class="attachment-card-actions"&gt;
+        &lt;button class="button button--ghost button--icon attachment-card-remove" type="button" aria-label="Remove Budget 2027.pdf"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#trash"/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="attachment-card"&gt;
+      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#file-xls"/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class="attachment-card-text"&gt;
+        &lt;a class="attachment-card-name attachment-card-link" href="#" download="Membership roster.xlsx" title="Membership roster.xlsx"&gt;Membership roster.xlsx&lt;/a&gt;
+        &lt;span class="attachment-card-meta"&gt;&lt;span&gt;Excel spreadsheet&lt;/span&gt;&lt;span&gt;220 KB&lt;/span&gt;&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span class="attachment-card-actions"&gt;
+        &lt;button class="button button--ghost button--icon attachment-card-remove" type="button" aria-label="Remove Membership roster.xlsx"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#trash"/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class="attachment-card" data-attachment-state="uploading" aria-busy="true"&gt;
+      &lt;span class="attachment-card-icon" aria-hidden="true"&gt;&lt;svg class="loader loader--torque" style="--p: 0.64;" data-state="pending" viewBox="-240 -240 480 480" aria-hidden="true" focusable="false"&gt;…&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class="attachment-card-text"&gt;
+        &lt;span class="attachment-card-name" title="Quarterly numbers.csv"&gt;Quarterly numbers.csv&lt;/span&gt;
+        &lt;span class="attachment-card-meta"&gt;&lt;span&gt;Uploading 64%&lt;/span&gt;&lt;span&gt;2.1 MB&lt;/span&gt;&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span class="attachment-card-actions"&gt;
+        &lt;button class="button button--ghost button--icon attachment-card-remove" type="button" aria-label="Remove Quarterly numbers.csv"&gt;&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="/icons/phosphor-bold.svg#trash"/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;/span&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;</code></pre>
+      </div>
+    </popup-dialog>
+  </header>
+  <section class="box bg-subtle stack max-w-sm" aria-labelledby="files-box-heading">
+  <h3 id="files-box-heading" class="text-base">Files</h3>
+  <ul class="attachment-list attachment-list--stacked" role="list" aria-label="Files">
+    <li class="attachment-card">
+      <span class="attachment-card-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#file-pdf"/></svg></span>
+      <span class="attachment-card-text">
+        <a class="attachment-card-name attachment-card-link" href="#" download="Budget 2027.pdf" title="Budget 2027.pdf">Budget 2027.pdf</a>
+        <span class="attachment-card-meta"><span>PDF</span><span>1.4 MB</span></span>
+      </span>
+      <span class="attachment-card-actions">
+        <button class="button button--ghost button--icon attachment-card-remove" type="button" aria-label="Remove Budget 2027.pdf"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#trash"/></svg></button>
+      </span>
+    </li>
+    <li class="attachment-card">
+      <span class="attachment-card-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#file-xls"/></svg></span>
+      <span class="attachment-card-text">
+        <a class="attachment-card-name attachment-card-link" href="#" download="Membership roster.xlsx" title="Membership roster.xlsx">Membership roster.xlsx</a>
+        <span class="attachment-card-meta"><span>Excel spreadsheet</span><span>220 KB</span></span>
+      </span>
+      <span class="attachment-card-actions">
+        <button class="button button--ghost button--icon attachment-card-remove" type="button" aria-label="Remove Membership roster.xlsx"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#trash"/></svg></button>
+      </span>
+    </li>
+    <li class="attachment-card" data-attachment-state="uploading" aria-busy="true">
+      <span class="attachment-card-icon" aria-hidden="true"><svg class="loader loader--torque" style="--p: 0.64;" data-state="pending" viewBox="-240 -240 480 480" aria-hidden="true" focusable="false">
+        <path class="track" fill-rule="evenodd" d="M210 0A210 210 0 1 0 -210 0A210 210 0 1 0 210 0ZM115 0A115 115 0 1 0 -115 0A115 115 0 1 0 115 0Z"/>
+        <circle class="fill" r="162.5" stroke-width="95" transform="rotate(-90)"/>
+        <path class="head" fill-rule="evenodd" d="M98 0A98 98 0 1 0 -98 0A98 98 0 1 0 98 0ZM-9.8 -58.8L9.8 -58.8L9.8 -9.8L58.8 -9.8L58.8 9.8L9.8 9.8L9.8 58.8L-9.8 58.8L-9.8 9.8L-58.8 9.8L-58.8 -9.8L-9.8 -9.8Z"/>
+      </svg></span>
+      <span class="attachment-card-text">
+        <span class="attachment-card-name" title="Quarterly numbers.csv">Quarterly numbers.csv</span>
+        <span class="attachment-card-meta"><span>Uploading 64%</span><span>2.1 MB</span></span>
+      </span>
+      <span class="attachment-card-actions">
+        <button class="button button--ghost button--icon attachment-card-remove" type="button" aria-label="Remove Quarterly numbers.csv"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#trash"/></svg></button>
+      </span>
+    </li>
+  </ul>
+</section>
+</section>
+
+<section class="section stack" id="removed">
+  <header>
+    <h2>Removed file</h2>
+    <p>When a file is removed, text that named it keeps the name as a muted, italic placeholder. It is plain text, not a link.</p>
+    <popup-dialog title="Removed file HTML">
+      <p><a href="#" class="text-sm">Code</a></p>
+      <div slot="body">
+        <pre><code>&lt;p&gt;The earlier numbers are in &lt;span class="markdown-file-removed"&gt;Budget draft.pdf (removed)&lt;/span&gt;, which Ada replaced on Monday.&lt;/p&gt;</code></pre>
+      </div>
+    </popup-dialog>
+  </header>
+  <p>The earlier numbers are in <span class="markdown-file-removed">Budget draft.pdf (removed)</span>, which Ada replaced on Monday.</p>
+</section>
+<section class="section stack">
+  <h2>Behaviour and accessibility</h2>
+  <ul>
+    <li>The CSS draws each state. The application owns uploads, progress, retries and removal, and updates <code>data-attachment-state</code>, <code>--p</code> and the meta text together.</li>
+    <li>Give the list an accessible name, such as <code>aria-label="Files"</code>. Keep <code>role="list"</code>, because the list has no bullets.</li>
+    <li>Icon-only buttons need an <code>aria-label</code> that names the file, such as “Remove Budget 2027.pdf”.</li>
+    <li>Set <code>aria-busy="true"</code> on queued and uploading cards. Announce results, such as a failed upload, from a separate live region.</li>
+    <li>Keyboard focus on a posted card's link draws the focus ring around the whole card.</li>
+    <li>With reduced motion the loader holds still and the text carries the progress. In forced colours the loader track uses <code>GrayText</code>.</li>
+  </ul>
+  <p>See the <a href="/reference/components/file-cards.html">reference examples</a> for the bare markup.</p>
+</section>
+  </article>
+</main>
+  <html-include src="/_includes/footer.html"></html-include>
+</body>
+</html>
