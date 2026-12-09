@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tooltip – Manual – Live Wires</title>
+  <script type="module" src="/dist/main.js"></script>
+  <html-include src="/_includes/head.html"></html-include>
+</head>
+<body class="scheme-default">
+  <html-include src="../_includes/header.html"></html-include>
+  <main class="main sidebar" id="main">
+    <html-include class="bg-subtle" src="../_includes/nav-components.html"></html-include>
+    <article class="prose">
+      <header class="section scheme-dark">
+        <h1>Tooltip</h1>
+      </header>
+      <section class="section stack">
+        <h2>Control label</h2>
+        <div class="cluster">
+          <button type="button" aria-label="Search" data-tooltip-text="Search">Search</button>
+          <span>Resting or dismissed</span>
+        </div>
+        <div class="cluster">
+          <button type="button">Search</button>
+          <span class="tooltip-surface">Search</span>
+          <span>Open on hover or focus in the host</span>
+        </div>
+      </section>
+      <section class="section stack">
+        <h2>Supplementary help</h2>
+        <div class="cluster">
+          <button type="button" aria-describedby="gallery-help" popovertarget="gallery-help" data-tooltip-target="gallery-help">Allowed files</button>
+          <span id="gallery-help" class="tooltip tooltip-surface" role="tooltip" popover="auto">PDF or PNG, up to 10 MB.</span>
+        </div>
+        <p>Click, tap, or press Enter or Space to open. Escape dismisses the popover. The host also opens it on hover or keyboard focus.</p>
+      </section>
+      <section class="section stack scheme-dark">
+        <h2>Wrapped text and data</h2>
+        <div class="cluster">
+          <span class="tooltip-surface" style="max-inline-size: min(100%, calc(var(--line) * 12))">Server default: 10 MB, set by the server configuration.</span>
+          <span class="tooltip-surface"><strong>September 2026</strong><br>42 members</span>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

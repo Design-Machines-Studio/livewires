@@ -1,0 +1,27 @@
+/* A text tooltip or the shared surface for chart and map readouts. */
+@layer components {
+  .tooltip-surface {
+    padding: var(--line-025) var(--line-05);
+    border: var(--line-1px) solid var(--color-border-muted);
+    border-radius: var(--radius-normal);
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    line-height: var(--line-height-xs);
+    overflow-wrap: anywhere;
+  }
+
+  .tooltip[popover] {
+    display: none;
+    position: fixed;
+    inline-size: max-content;
+    max-inline-size: min(calc(var(--line) * 12), calc(100vi - 2 * var(--line)));
+    /* Native activated fallback is centred. The host positions an enhanced hint. */
+    margin: auto;
+  }
+
+  .tooltip[popover]:popover-open {
+    display: block;
+  }
+}
