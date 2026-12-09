@@ -18,12 +18,12 @@ instructions in the page and keep actions outside the tooltip.
       popover="auto">PDF or PNG, up to 10 MB.</span>
 ```
 
-The host opens the tooltip after 250 ms on hover or keyboard focus. The bubble
+With standard motion, the host waits 250 ms before opening on hover or keyboard focus. The bubble
 stays open while hovering the trigger or bubble, or while focus stays on the
 trigger. Escape dismisses it and leaves focus in place. The bubble opens below
 the trigger, centred and clamped inside the viewport. It opens above if there is
 more room there. The compact surface fades in over the instant motion token.
-Reduced motion removes the fade.
+With reduced motion, the info button requires activation and opens without a fade.
 
 Tap, click, Enter and Space toggle the help. Touching elsewhere dismisses it.
 The icon keeps its full touch target. Native popover activation also works
