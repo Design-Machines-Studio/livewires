@@ -1,7 +1,7 @@
 /* A text tooltip or the shared surface for chart and map readouts. */
 @layer components {
   .tooltip-surface {
-    padding: var(--line-025) var(--line-05);
+    padding: var(--line-0125) var(--line-025);
     border: var(--line-1px) solid var(--color-border-muted);
     border-radius: var(--radius-normal);
     background: var(--color-bg);
@@ -12,16 +12,47 @@
     overflow-wrap: anywhere;
   }
 
+  .tooltip-trigger {
+    display: inline-grid;
+    place-items: center;
+    vertical-align: middle;
+    min-inline-size: var(--touch-target-min);
+    min-block-size: var(--touch-target-min);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+    cursor: help;
+
+    &:hover, &:focus-visible {
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+
   .tooltip[popover] {
     display: none;
     position: fixed;
     inline-size: max-content;
-    max-inline-size: min(calc(var(--line) * 12), calc(100vi - 2 * var(--line)));
+    max-inline-size: min(calc(var(--line) * 10), calc(100vi - 2 * var(--line)));
     /* Native activated fallback is centred. The host positions an enhanced hint. */
     margin: auto;
   }
 
   .tooltip[popover]:popover-open {
     display: block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    body:not([data-motion="reduce"]) .tooltip[popover]:popover-open {
+      animation: lw-tooltip-enter var(--duration-instant, 100ms) var(--ease-out, ease-out) both;
+    }
+  }
+
+  @keyframes lw-tooltip-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 }
