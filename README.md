@@ -224,6 +224,17 @@ The snap area and trailing space follow `--reel-item-width`.
 Default reels keep free scrolling. See the [Reel reference](public/reference/layouts/reel.html)
 and [layout manual](public/manual/components/layout.html).
 
+### Dialogs, actions, and responsive tables
+
+Dialog headers support `h2` through `h4`. Direct buttons and button links
+in stacks keep their natural width. Use `w-full` when an action should fill
+the available width. Empty-state paragraphs and headings share the same styling.
+
+Use `table--hover` to highlight body rows and `table--fixed` for fixed column
+layout. For a table that needs horizontal scrolling on narrow screens, wrap it in
+`overflow-auto` and set `data-horizontal-scroll` on the table. See the
+[table reference](public/reference/components/tables.html).
+
 ## Utility Classes
 
 Tailwind-compatible naming where sensible:

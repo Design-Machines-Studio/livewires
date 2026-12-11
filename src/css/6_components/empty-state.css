@@ -17,6 +17,13 @@
   .empty-state {
     color: var(--color-muted);
 
+    & > :is(p, h2, h3, h4):first-child {
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      margin: 0;
+    }
+
     & .empty-state-action {
       margin-block-start: var(--line-05);
     }

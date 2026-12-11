@@ -9,6 +9,12 @@
   a.button {
     text-decoration: none;
   }
+  /* Keep direct actions compact in vertical layouts. Grouped actions keep
+   * the group's own alignment, and width/alignment utilities can override. */
+  :where(.stack:not(.cluster, .button-group), .dialog) > :where(button, .button):not(.button--block) {
+    align-self: flex-start;
+  }
+
   /* Button colours */
   .button-accent,
   .button--accent {

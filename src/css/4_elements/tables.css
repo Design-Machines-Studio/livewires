@@ -45,80 +45,82 @@
    */
   @container (width < 30em) {
     /* Keep table as block but preserve caption width */
-    table {
+    table:where(:not([data-horizontal-scroll])) {
       display: block;
     }
 
-    caption {
-      display: block;
-      width: 100%;
-      margin-block-end: var(--line-05);
-    }
+    :where(table:not([data-horizontal-scroll])) {
+      caption {
+        display: block;
+        width: 100%;
+        margin-block-end: var(--line-05);
+      }
 
-    thead {
-      /* Visually hidden but accessible to screen readers */
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      border: 0;
-    }
+      thead {
+        /* Visually hidden but accessible to screen readers */
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        border: 0;
+      }
 
-    tbody,
-    tfoot {
-      display: block;
-    }
+      tbody,
+      tfoot {
+        display: block;
+      }
 
-    tr {
-      display: block;
-      padding: var(--line-05) 0;
-      border-block-end: 1px solid var(--color-border);
-    }
+      tr {
+        display: block;
+        padding: var(--line-05) 0;
+        border-block-end: 1px solid var(--color-border);
+      }
 
-    tr:first-child {
-      border-block-start: 1px solid var(--color-border);
-    }
+      tr:first-child {
+        border-block-start: 1px solid var(--color-border);
+      }
 
-    th,
-    td {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: var(--line-05);
-      padding: var(--line-025) 0;
-      text-align: end;
-      border: none;
-      background: transparent;
-    }
+      th,
+      td {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: var(--line-05);
+        padding: var(--line-025) 0;
+        text-align: end;
+        border: none;
+        background: transparent;
+      }
 
-    /* Row headers (th in tbody) stay prominent */
-    tbody th {
-      display: block;
-      text-align: start;
-      font-size: var(--text-base);
-      padding-block-end: 0;
-    }
+      /* Row headers (th in tbody) stay prominent */
+      tbody th {
+        display: block;
+        text-align: start;
+        font-size: var(--text-base);
+        padding-block-end: 0;
+      }
 
-    /* Show data-th as pseudo-element before cell content */
-    td[data-th]::before {
-      content: attr(data-th);
-      font-weight: var(--font-medium);
-      text-align: start;
-      color: var(--color-muted);
-    }
+      /* Show data-th as pseudo-element before cell content */
+      td[data-th]::before {
+        content: attr(data-th);
+        font-weight: var(--font-medium);
+        text-align: start;
+        color: var(--color-muted);
+      }
 
-    /* Cells without labels stay left-aligned */
-    td:not([data-th]) {
-      text-align: start;
-    }
+      /* Cells without labels stay left-aligned */
+      td:not([data-th]) {
+        text-align: start;
+      }
 
-    /* First cell in row (often the item name) - full width, prominent */
-    td:first-of-type:not([data-th]) {
-      font-weight: var(--font-medium);
-    }
+      /* First cell in row (often the item name) - full width, prominent */
+      td:first-of-type:not([data-th]) {
+        font-weight: var(--font-medium);
+      }
 
+    }
   }
 }

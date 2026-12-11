@@ -13,11 +13,13 @@
     <article class="section prose">
       <h1>Dialogs</h1>
 <!-- Native dialog -->
-<dialog class="dialog imposter-contain">
+<dialog class="dialog imposter-contain" aria-labelledby="native-dialog-title">
   <div class="box stack">
     <header class="cluster cluster-between cluster-nowrap">
-      <h2>Dialog Title</h2>
-      <button class="dialog-close" type="button" aria-label="Close">&times;</button>
+      <h3 id="native-dialog-title">Dialog Title</h3>
+      <form method="dialog">
+        <button class="dialog-close" type="submit" aria-label="Close">&times;</button>
+      </form>
     </header>
     <p>Dialog content goes here.</p>
     <footer class="cluster cluster-end pt-1 mt-05 border-t">

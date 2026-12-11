@@ -43,7 +43,7 @@
 
   /* Dialog header: title + close button side by side */
   .dialog header {
-    & h2 {
+    & :is(h2, h3, h4) {
       margin: 0;
       flex: 1;
       min-width: 0;
