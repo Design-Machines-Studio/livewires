@@ -69,7 +69,15 @@
               <p>The absolute label is the source of truth. JavaScript adds a relative label when the value and options are supported.</p>
             </header>
             <p>Keep the exact offset in timestamp values. Set <code>lang</code> to choose the relative wording; set <code>time-zone</code> when calendar-day boundaries should follow a specific place. If either option is omitted, the page locale and viewer's time zone apply.</p>
-            <p>Without JavaScript, for invalid dates or options, or for dates more than 30 calendar days away, the absolute label remains visible. After enhancement it remains available to assistive technology and by mouse hover. All instances share one second-aligned timer, which stops after the last instance is removed.</p>
+            <p>Without JavaScript, for invalid dates or options, or for dates more than 30 calendar days away, the absolute label remains visible. After enhancement it remains available to assistive technology and by mouse hover. Add <code>no-title</code> to omit the hover title.</p>
+            <dl>
+              <dt><code>max-age="604800000"</code></dt>
+              <dd>Show the absolute label once a timestamp is at least seven days old. Use a positive number of milliseconds. For date-only values, each elapsed calendar day counts as 24 hours. Expired instances leave the shared timer and resume when patched to a recent date.</dd>
+              <dt><code>calendar-labels</code></dt>
+              <dd>For past timestamps, show “Just now” in English within the first minute, then elapsed minutes within the first hour. Older timestamps show elapsed hours for the current day, “Yesterday” for the previous day, or the weekday. Future timestamps show the absolute label. Date-only values use “Today,” “Yesterday,” “Tomorrow,” or a weekday. This mode uses UTC when <code>time-zone</code> is omitted.</dd>
+              <dt><code>data-relative-time-day</code> and <code>data-relative-time-today</code></dt>
+              <dd>Optional server calendar dates in <code>YYYY-MM-DD</code> format for the value and current day. In calendar-label mode the component keeps the absolute label if either supplied date disagrees with the browser, including when the page stays open past midnight.</dd>
+            </dl>
           </div>
         </section>
       </article>

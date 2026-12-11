@@ -3,16 +3,26 @@ const SECOND = 1_000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
-function dateNumber(date, timeZone) {
-  const parts = new Intl.DateTimeFormat('en', {
+function calendarDateFormatter(timeZone) {
+  return new Intl.DateTimeFormat('en', {
     calendar: 'gregory',
+    numberingSystem: 'latn',
     timeZone,
     year: 'numeric',
     month: 'numeric',
     day: 'numeric',
-  }).formatToParts(date);
-  const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
-  return Math.floor(Date.UTC(Number(values.year), Number(values.month) - 1, Number(values.day)) / DAY);
+  });
+}
+
+function calendarDate(formatter, date, legacy = false) {
+  const parts = formatter.formatToParts(date);
+  const { year, month, day } = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  return {
+    number: legacy
+      ? Math.floor(Date.UTC(Number(year), Number(month) - 1, Number(day)) / DAY)
+      : calendarDayNumber(Number(year), Number(month), Number(day)),
+    key: `${year.padStart(4, '0')}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`,
+  };
 }
 
 function hasValidCalendarDate(value) {
@@ -36,40 +46,76 @@ function calendarDayNumber(year, month, day) {
   return Math.floor(date.getTime() / DAY);
 }
 
-/** Return a localized relative label, or null when the timestamp cannot be enhanced safely. */
-export function formatRelativeTime(value, { now = Date.now(), locale, timeZone } = {}) {
-  if (!hasValidCalendarDate(value)) return null;
+/** Return the label and whether the value has aged out of the shared clock. */
+export function relativeTimeState(value, {
+  now = Date.now(), locale, timeZone, maxAge, calendarLabels, serverDay, serverToday,
+} = {}) {
+  if (!hasValidCalendarDate(value)) return {};
   const dateOnly = typeof value === 'string' && /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
   const timestamp = typeof value === 'number' ? value : Date.parse(value);
-  if (!Number.isFinite(timestamp) || !Number.isFinite(now)) return null;
+  if (!Number.isFinite(timestamp) || !Number.isFinite(now)) return {};
+
+  const difference = timestamp - now;
+  const bounded = Number.isFinite(maxAge) && maxAge > 0;
+  if (bounded && !dateOnly && -difference >= maxAge) return { expired: true };
 
   try {
-    if (locale && Intl.RelativeTimeFormat.supportedLocalesOf(locale).length === 0) return null;
+    if (calendarLabels) timeZone ||= 'UTC';
+    let dayDifference;
+    if (dateOnly || calendarLabels || Math.abs(difference) >= HOUR) {
+      const calendar = calendarDateFormatter(timeZone);
+      // Keep the existing day-number conversion for consumers without these options.
+      const legacy = !calendarLabels && !bounded;
+      const today = calendarDate(calendar, now, legacy);
+      const day = dateOnly
+        ? { key: value, number: calendarDayNumber(Number(dateOnly[1]), Number(dateOnly[2]), Number(dateOnly[3])) }
+        : calendarDate(calendar, timestamp, legacy);
+      dayDifference = day.number - today.number;
+
+      if (bounded && dateOnly && -dayDifference * DAY >= maxAge) return { expired: true };
+      if (calendarLabels && ((serverDay && serverDay !== day.key) || (serverToday && serverToday !== today.key))) {
+        return {};
+      }
+    } else if (timeZone) new Intl.DateTimeFormat('en', { timeZone }).format(now);
+
+    if (locale && Intl.RelativeTimeFormat.supportedLocalesOf(locale).length === 0) return {};
     const formatter = new Intl.RelativeTimeFormat(locale || undefined, { numeric: 'auto' });
-    if (timeZone) new Intl.DateTimeFormat('en', { timeZone }).format(new Date(now));
-    if (dateOnly) {
-      const dayDifference = calendarDayNumber(Number(dateOnly[1]), Number(dateOnly[2]), Number(dateOnly[3]))
-        - dateNumber(new Date(now), timeZone);
-      if (Math.abs(dayDifference) > 30) return null;
-      return formatter.format(dayDifference, 'day');
+
+    if (calendarLabels) {
+      const language = formatter.resolvedOptions().locale;
+      const capitalize = (label) => label.replace(/^\p{Ll}/u, (letter) => letter.toLocaleUpperCase(language));
+      if (!dateOnly) {
+        if (difference > 0) return {};
+        if (-difference < MINUTE) {
+          return { label: /^en(?:-|$)/i.test(language) ? 'Just now' : capitalize(formatter.format(0, 'second')) };
+        }
+        if (-difference < HOUR) return { label: formatter.format(Math.trunc(difference / MINUTE), 'minute') };
+        if (dayDifference === 0) return { label: formatter.format(Math.trunc(difference / HOUR), 'hour') };
+      }
+      if (Math.abs(dayDifference) > 30) return {};
+      if (Math.abs(dayDifference) <= 1) return { label: capitalize(formatter.format(dayDifference, 'day')) };
+      const weekday = new Intl.DateTimeFormat(locale, { timeZone: dateOnly ? 'UTC' : timeZone, weekday: 'long' });
+      return { label: weekday.format(timestamp) };
     }
 
-    const difference = timestamp - now;
+    if (dateOnly) {
+      if (Math.abs(dayDifference) > 30) return {};
+      return { label: formatter.format(dayDifference, 'day') };
+    }
+
     const absoluteDifference = Math.abs(difference);
     let unit;
     let amount;
 
     if (absoluteDifference < MINUTE) {
       unit = 'second';
-      amount = Math.trunc(difference / 1000);
+      amount = Math.trunc(difference / SECOND);
     } else if (absoluteDifference < HOUR) {
       unit = 'minute';
       amount = Math.trunc(difference / MINUTE);
     } else {
-      const dayDifference = dateNumber(new Date(timestamp), timeZone)
-        - dateNumber(new Date(now), timeZone);
       if (dayDifference !== 0) {
-        if (Math.abs(dayDifference) > 30) return null;
+        if (Math.abs(dayDifference) > 30) return {};
         unit = 'day';
         amount = dayDifference;
       } else {
@@ -78,11 +124,16 @@ export function formatRelativeTime(value, { now = Date.now(), locale, timeZone }
       }
     }
 
-    return formatter.format(amount, unit);
+    return { label: formatter.format(amount, unit) };
   } catch {
     // Invalid locale/time-zone options keep the server-rendered absolute label.
-    return null;
+    return {};
   }
+}
+
+/** Return a localized relative label, or null when the timestamp cannot be enhanced safely. */
+export function formatRelativeTime(value, options) {
+  return relativeTimeState(value, options).label ?? null;
 }
 
 /** One aligned timeout services every connected instance in this module. */
@@ -101,7 +152,7 @@ export function createSharedScheduler(refresh, {
         try { refresh(subscriber); } catch { /* One broken instance must not stop the shared clock. */ }
       }
     } finally {
-      if (subscribers.size) scheduleNext();
+      if (subscribers.size && timer === null) scheduleNext();
     }
   };
 
@@ -111,11 +162,11 @@ export function createSharedScheduler(refresh, {
   };
 
   return {
-    add(subscriber) {
+    add(subscriber, { immediate = true } = {}) {
       if (subscribers.has(subscriber)) return () => this.remove(subscriber);
       subscribers.add(subscriber);
-      refresh(subscriber);
-      if (subscribers.size === 1) scheduleNext();
+      if (immediate) refresh(subscriber);
+      if (subscribers.size && timer === null) scheduleNext();
       return () => this.remove(subscriber);
     },
     remove(subscriber) {
