@@ -88,9 +88,11 @@
       border-color: var(--color-accent);
     }
 
-    & .button:is(:hover, :active) {
-      opacity: 1;
-      text-decoration: underline;
+    /* Hover and press use the button's normal dimming. Unselected toggles
+     * also fill, since a transparent button barely shows a dimmed label. */
+    & .button:not([aria-pressed="true"]):is(:hover, :active) {
+      --button-bg: var(--color-subtle);
+      border-color: var(--color-border);
     }
 
     & .button:focus-visible {
