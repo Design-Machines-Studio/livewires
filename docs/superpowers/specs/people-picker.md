@@ -27,7 +27,7 @@ through `aria-describedby`. Avatars are decorative in these labelled rows.
 - Group buttons use `aria-pressed` as their selected state. Selected buttons
   use `--color-accent` with `--color-white` text, matching the original badge colors.
   Hover and active states use the normal button dimming and never underline
-  the label. Unselected buttons also fill with `--color-subtle`. Circle-button
+  the label. Unselected buttons also fill with `--color-subtle` and darken their border. Circle-button
   focus outlines use `--color-fg` so they remain visible on dark surfaces.
 - Under a 30em container, use the sortable list’s two-column grid: checkbox
   beside identity, trailing control spanning the full row beneath. Let names wrap at words

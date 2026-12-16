@@ -92,6 +92,7 @@
      * also fill, since a transparent button barely shows a dimmed label. */
     & .button:not([aria-pressed="true"]):is(:hover, :active) {
       --button-bg: var(--color-subtle);
+      border-color: var(--color-border);
     }
 
     & .button:focus-visible {
