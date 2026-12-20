@@ -20,6 +20,10 @@ All SVGs are decorative (`aria-hidden="true" focusable="false"`), use currentCol
 
 The Templ library provides `LoaderIconComponent` for composition, `LoaderComponent` for standalone status/progress, `ButtonProps.Busy` and typed `Indicator *LoaderIconProps`, and optional `Indicator templ.Component` props on `LoadingRegionProps` and `SaveStatusProps`. Driver Line is never placed in a button or inline save label; the button API falls back to ratchet if given line. Empty/legacy `Loader` variants and the default LoadingRegion retain skeleton output. SaveStatus renders an optional indicator only while saving. Hosts own request identity, save state and confirmed scope.
 
+## Loading notice
+
+`.loader-notice` shows the Ratchet and a short label, such as "Loading", over the top of content that refreshes in place, like a filtered list. Use it as the LoadingRegion indicator: put the notice inside `[data-loading-content]` after the content. While the notice is visible, the other content in that region dims to 50%. The loading controller shows the notice only after its delay, so fast responses never flash. The notice is decorative (`aria-hidden="true"`) and honors `hidden`. The region's separate status stays the only announcement. Templ: `LoadingRegionComponent(LoadingRegionProps{Notice: "Loading"})`.
+
 ## Driver Line surfaces
 
 `.loader-overlay` covers the viewport with `position: fixed; inset: 0`, centers Driver Line, and uses `color-mix(in srgb, var(--color-bg) 80%, transparent)` for the background. The SVG remains fully opaque. Mount outside transformed ancestors, preferably near the body root. Top-layer dialogs/popovers remain above document overlays.
