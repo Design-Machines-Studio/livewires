@@ -102,6 +102,39 @@
     background: color-mix(in srgb, var(--color-bg) 80%, transparent);
   }
 
+  /* Loading notice: the Ratchet and a short label over the top of the content
+     it describes. Inside a LoadingRegion, that content dims only while the
+     notice shows, so fast responses never flash. */
+  [data-loading-content]:has(> .loader-notice) {
+    position: relative;
+  }
+
+  [data-loading-content]:has(> .loader-notice:not([hidden])) > :not(.loader-notice) {
+    opacity: 0.5;
+  }
+
+  .loader-notice {
+    position: absolute;
+    inset-block-start: var(--line-05);
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--line-025);
+    padding: var(--line-025) var(--line-05);
+    font-size: var(--text-sm);
+    line-height: var(--line-height-sm);
+    letter-spacing: var(--tracking-sm);
+    white-space: nowrap;
+    background: var(--color-bg);
+    border: var(--line-1px) solid var(--color-border-muted);
+    border-radius: var(--radius-normal);
+    box-shadow: 0 4px 12px var(--overlay-shadow);
+
+    &[hidden] { display: none; }
+  }
+
   @keyframes loader-ratchet {
     0%        { transform: rotate(0deg) scale(1);     animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); }
     9%        { transform: rotate(0deg) scale(0.88);  animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1.9); }
@@ -126,6 +159,10 @@
      holds still, the text beside the loader carries the state, and Torque's paint still
      steps to the current --p. */
   @media (prefers-reduced-motion: no-preference) {
+    [data-loading-content]:has(> .loader-notice) > :not(.loader-notice) {
+      transition: opacity var(--duration-fast);
+    }
+
     /* Ratchet: Phillips is symmetric at 90°, so one quarter turn loops forever. */
     .loader--ratchet .head {
       animation: loader-ratchet calc(var(--loader-speed, 1) * 0.85s) infinite;
