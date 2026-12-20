@@ -33,6 +33,12 @@
     --min-column-width: var(--line-8);
   }
 
+  /* Keep empty column tracks, so a short last row or a filtered list keeps
+     each item at its usual width instead of stretching across the row. */
+  .grid-fill {
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--min-column-width), 100%), 1fr));
+  }
+
   /* Opt-in compact placement backfills gaps left by spanning items. Pair it
      with reading-flow so sequential reading and keyboard navigation follow
      the visual rows. Browsers without reading-flow keep the default placement. */
