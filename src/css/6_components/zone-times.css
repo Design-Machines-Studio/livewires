@@ -15,7 +15,7 @@
  * @example
  * <div class="day-bar">
  *   <span class="fill" style="inset-inline-start: 0%; inline-size: 50%"></span>
- *   <span class="now" style="inset-inline-start: 38.5%"></span>
+ *   <div class="now" style="inset-inline-start: 38.5%"></div>
  *   <input type="range" min="0" max="1425" step="15" value="555" aria-label="Your time">
  * </div>
  */
@@ -137,8 +137,7 @@
     align-items: center;
     gap: var(--line-05);
 
-    & output {
-      font-weight: var(--font-bold);
+    & strong {
       font-variant-numeric: tabular-nums;
     }
   }
@@ -180,10 +179,36 @@
     }
   }
 
+  /* Very narrow containers or very large text */
+  @container (width < 14em) {
+    .zone-summary {
+      & .summary {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      & .time {
+        grid-row: auto;
+      }
+
+      & .day,
+      & .difference {
+        grid-column: 1;
+        text-align: start;
+      }
+    }
+  }
+
   /*
    * Many zones
    */
   .zone-table {
+    /* Row headers look like the other cells. */
+    & tbody th {
+      border-block: 0;
+      background: none;
+      font-weight: inherit;
+    }
+
     & th:nth-child(1) {
       inline-size: 25%;
     }
@@ -210,8 +235,9 @@
     }
   }
 
-  /* Narrow containers stack each row: clock, labelled values, full-width bar. */
-  @container (width < 28em) {
+  /* Narrow containers stack each row: clock, labelled values, full-width bar.
+   * 30em matches the base table rules. */
+  @container (width < 30em) {
     .zone-table {
       &,
       & tbody,
@@ -231,17 +257,18 @@
         padding-block: var(--line-05);
       }
 
-      & td {
+      & tbody :is(th, td) {
         display: flex;
         flex-wrap: wrap;
         align-items: baseline;
         justify-content: space-between;
         column-gap: var(--line-05);
         padding-inline: 0;
+        font-size: inherit;
         text-align: end;
       }
 
-      & td[data-label]::before {
+      & [data-label]::before {
         content: attr(data-label);
         color: var(--color-muted);
       }
