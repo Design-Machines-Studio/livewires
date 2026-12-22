@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="initial-scale=1.0">
+  <script type="module" src="/dist/main.js"></script>
+  <html-include src="/_includes/head.html"></html-include>
+  <title>Zone times – Components Reference – Live Wires</title>
+</head>
+<body class="scheme-default scheme-default">
+  <html-include src="/_includes/header.html"></html-include>
+  <main id="main">
+    <article class="section prose">
+      <h1>Zone times</h1>
+<p>Sliders are disabled until the application enables them. livewires-templ adds the Datastar attributes that move the clocks.</p>
+
+<!-- Day bar, read-only -->
+<div class="day-bar">
+  <span class="fill" style="inset-inline-start: 25%; inline-size: 50%"></span>
+  <span class="now" style="inset-inline-start: 38.5%"></span>
+  <span class="visually-hidden">Open 6 AM to 6 PM.</span>
+</div>
+
+<!-- Day bar with a slider handle -->
+<div class="day-bar">
+  <span class="fill" style="inset-inline-start: 25%; inline-size: 50%"></span>
+  <span class="now" style="inset-inline-start: 38.5%"></span>
+  <input type="range" min="0" max="1425" step="15" value="555" aria-label="Your time">
+</div>
+
+<!-- One zone compared with the viewer -->
+<div class="zone-times zone-summary">
+<div class="summary"><span class="zone-clock"><span class="time">9:44 PM</span> <span class="day">Monday · Yesterday</span></span><span class="difference">11 hours 30 minutes behind you</span></div>
+<div class="day-bar"><span class="fill" style="inset-inline-start: 0.000%; inline-size: 31.250%;"></span> <span class="fill" style="inset-inline-start: 81.250%; inline-size: 18.750%;"></span> <span class="now" style="inset-inline-start: 38.472%;"></span> <input type="range" min="0" max="1425" step="15" value="555" disabled aria-label="Your time"> <span class="visually-hidden">Daytime there (8 AM to 8 PM) is 12:00 AM to 7:30 AM and 7:30 PM to midnight your time.</span></div> <div class="zone-viewer-time"><span>Your time <output>9:14 AM</output></span> <button class="button button--small button--subtle" type="button" style="visibility: hidden">Now</button></div></div>
+
+<!-- Many zones -->
+<div class="zone-times">
+<div class="zone-viewer-time"><span>Your time <output>9:14 AM</output></span> <button class="button button--small button--subtle" type="button" style="visibility: hidden">Now</button></div> <table class="table table--lined table--fixed zone-table"><caption class="visually-hidden">Local times</caption>
+<thead>
+<tr><th scope="col">Time</th><th scope="col">Place</th><th scope="col">People</th><th scope="col">Daytime (your day)</th></tr></thead> <tbody>
+<tr>
+<td><span class="zone-clock"><span class="time">5:14 PM</span> <span class="day">Monday · Yesterday</span></span></td>
+<td data-label="Place"><span><strong>Los Angeles</strong> <span class="offset">UTC−8</span> <span class="note">Salt Spring Island</span></span></td>
+<td data-label="People"><a href="#avery">Avery</a></td>
+<td data-label="Daytime (your day)">
+<div class="day-bar"><span class="fill" style="inset-inline-start: 0.000%; inline-size: 50.000%;"></span> <span class="now" style="inset-inline-start: 38.472%;"></span> <input type="range" min="0" max="1425" step="15" value="555" disabled aria-label="Your time, Los Angeles"> <span class="visually-hidden">Daytime there (8 AM to 8 PM) is 12:00 AM to 12:00 PM your time.</span></div></td></tr>
+<tr>
+<td><span class="zone-clock"><span class="time">9:14 AM</span> <span class="day">Tuesday · Today</span></span></td>
+<td data-label="Place"><span><strong>Makassar</strong> <span class="offset">UTC+8</span> </span></td>
+<td data-label="People"><a href="#kadek">Kadek</a></td>
+<td data-label="Daytime (your day)">
+<div class="day-bar"><span class="fill" style="inset-inline-start: 33.333%; inline-size: 50.000%;"></span> <span class="now" style="inset-inline-start: 38.472%;"></span> <input type="range" min="0" max="1425" step="15" value="555" disabled tabindex="-1" aria-label="Your time, Makassar"> <span class="visually-hidden">Daytime there (8 AM to 8 PM) is 8:00 AM to 8:00 PM your time.</span></div></td></tr></tbody></table></div>
+    </article>
+  </main>
+  <html-include src="/_includes/footer.html"></html-include>
+</body>
+</html>

@@ -1,0 +1,258 @@
+/**
+ * Zone times
+ *
+ * Local times across time zones, compared on the viewer's day.
+ *
+ * .day-bar draws spans of one day with a marker. An enabled range input inside
+ * turns the marker into its handle: the input covers the track, invisible, and
+ * keeps native keys and dragging. Without one, the bar is read-only.
+ * .zone-summary compares one zone with the viewer. .zone-table compares many;
+ * its column widths are fixed so nothing moves as times change.
+ *
+ * livewires-templ's ZoneSummary, ZoneTable and DayBar emit these hooks. See
+ * public/reference/components/zone-times.html for complete markup.
+ *
+ * @example
+ * <div class="day-bar">
+ *   <span class="fill" style="inset-inline-start: 0%; inline-size: 50%"></span>
+ *   <span class="now" style="inset-inline-start: 38.5%"></span>
+ *   <input type="range" min="0" max="1425" step="15" value="555" aria-label="Your time">
+ * </div>
+ */
+
+@layer components {
+  .zone-times {
+    container-type: inline-size;
+  }
+
+  /*
+   * Day bar
+   */
+  .day-bar {
+    position: relative;
+    block-size: var(--line-05);
+    margin-block: var(--line-05);
+    border-radius: var(--line-025);
+    background: var(--color-subtle);
+
+    & .fill {
+      position: absolute;
+      inset-block: 0;
+      border-radius: var(--line-025);
+      background: var(--color-accent);
+    }
+
+    & .now {
+      position: absolute;
+      inset-block: calc(var(--line-1px) * -3);
+      inline-size: calc(var(--line-1px) * 2);
+      margin-inline-start: calc(var(--line-1px) * -1);
+      background: var(--color-fg);
+    }
+
+    & input[type="range"] {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-start: 50%;
+      inline-size: 100%;
+      min-block-size: 0;
+      block-size: max(var(--line-1), 24px); /* WCAG 2.5.8 target size */
+      translate: 0 -50%;
+      margin: 0;
+      padding: 0;
+      appearance: none;
+      opacity: 0;
+      cursor: pointer;
+      touch-action: pan-y;
+
+      &:disabled {
+        cursor: default;
+      }
+
+      /* A hairline thumb keeps the pointer and the drawn handle aligned. */
+      &::-webkit-slider-thumb {
+        appearance: none;
+        inline-size: var(--line-1px);
+        block-size: var(--line-1);
+      }
+
+      &::-moz-range-thumb {
+        inline-size: var(--line-1px);
+        block-size: var(--line-1);
+        border: 0;
+      }
+    }
+
+    &:has(input:enabled) .now {
+      inset-block: calc(var(--line-025) * -1);
+      inline-size: var(--line-05);
+      margin-inline-start: calc(var(--line-05) / -2);
+      border: calc(var(--line-1px) * 2) solid var(--color-bg);
+      border-radius: var(--line-025);
+    }
+
+    &:has(input:focus-visible) .now {
+      outline: var(--focus-ring-width) solid var(--focus-ring-color, var(--color-muted));
+      outline-offset: var(--focus-ring-offset);
+    }
+
+    /* System colours would otherwise hide the fills and the marker. */
+    @media (forced-colors: active) {
+      border: var(--line-1px) solid CanvasText;
+
+      & .fill {
+        background: Highlight;
+      }
+
+      & .now {
+        background: CanvasText;
+      }
+    }
+  }
+
+  /*
+   * Clock and viewer time
+   */
+  .zone-clock {
+    & .time {
+      display: block;
+      font-size: var(--text-xl);
+      line-height: var(--line-height-xl);
+      letter-spacing: var(--tracking-xl);
+      font-weight: var(--font-bold);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    & .day {
+      display: block;
+      font-size: var(--text-sm);
+      line-height: var(--line-height-sm);
+      letter-spacing: var(--tracking-sm);
+    }
+  }
+
+  .zone-viewer-time {
+    display: flex;
+    align-items: center;
+    gap: var(--line-05);
+
+    & output {
+      font-weight: var(--font-bold);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  /*
+   * One zone: time at the start, day over difference at the end.
+   */
+  .zone-summary {
+    font-size: var(--text-sm);
+    line-height: var(--line-height-sm);
+    letter-spacing: var(--tracking-sm);
+
+    & .summary {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      column-gap: var(--line-1);
+    }
+
+    & .zone-clock {
+      display: contents;
+    }
+
+    & .time {
+      grid-row: 1 / span 2;
+      font-size: var(--text-2xl);
+      line-height: var(--line-height-2xl);
+      letter-spacing: var(--tracking-2xl);
+    }
+
+    & .day,
+    & .difference {
+      grid-column: 2;
+      text-align: end;
+    }
+
+    & .zone-viewer-time {
+      justify-content: space-between;
+    }
+  }
+
+  /*
+   * Many zones
+   */
+  .zone-table {
+    & th:nth-child(1) {
+      inline-size: 25%;
+    }
+
+    & th:nth-child(2),
+    & th:nth-child(3) {
+      inline-size: 20%;
+    }
+
+    & .offset,
+    & .note {
+      color: var(--color-muted);
+    }
+
+    & .offset {
+      white-space: nowrap;
+    }
+
+    & .note {
+      display: block;
+      font-size: var(--text-sm);
+      line-height: var(--line-height-sm);
+      letter-spacing: var(--tracking-sm);
+    }
+  }
+
+  /* Narrow containers stack each row: clock, labelled values, full-width bar. */
+  @container (width < 28em) {
+    .zone-table {
+      &,
+      & tbody,
+      & tr {
+        display: block;
+      }
+
+      & thead {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+
+      & tr {
+        padding-block: var(--line-05);
+      }
+
+      & td {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        column-gap: var(--line-05);
+        padding-inline: 0;
+        text-align: end;
+      }
+
+      & td[data-label]::before {
+        content: attr(data-label);
+        color: var(--color-muted);
+      }
+
+      & .zone-clock {
+        display: contents;
+      }
+
+      & .day-bar {
+        inline-size: 100%;
+      }
+    }
+  }
+}
