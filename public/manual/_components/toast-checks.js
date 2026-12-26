@@ -72,6 +72,25 @@ export async function runToastChecks() {
     assert(copy.hidden && f.state('same').dismissed, 'dismissal lost');
     assert(f.dismissals.length === 1 && f.announcements.length === 1, 'duplicate event');
   });
+  await check('retired error announcements clear on dismissal and successful replacement', async () => {
+    const f = setup(); const error = f.add('failed', { kind: 'error' }); await flush();
+    const alert = f.root.querySelector(':scope > [role="alert"]');
+    assert(alert.textContent === 'Test feedback.', 'error not announced');
+    f.region.dismiss('failed');
+    assert(alert.textContent === '', 'dismissed error announcement retained');
+    error.remove(); f.add('success', { kind: 'success' }); await flush();
+    assert(alert.textContent === '', 'success retained obsolete error');
+    assert(f.announcements.length === 2, 'cleanup replayed an announcement');
+    f.clock.advance(1000);
+    assert(f.root.querySelector(':scope > [role="status"]').textContent === '', 'expired success announcement retained');
+  });
+  await check('removing an undismissed error clears its announcement without replaying old IDs', async () => {
+    const f = setup(); const error = f.add('failed', { kind: 'error' }); await flush();
+    error.remove(); await flush();
+    assert(f.root.querySelector(':scope > [role="alert"]').textContent === '', 'removed error announcement retained');
+    f.list.append(error); await flush();
+    assert(f.announcements.length === 1, 'old occurrence was reannounced');
+  });
   await check('duplicate IDs have one visible canonical node and one announcement', async () => {
     const f = setup(); const first = f.add('same'); const duplicate = f.add('same'); await flush();
     assert(!first.hidden && duplicate.hidden, 'duplicate visible');

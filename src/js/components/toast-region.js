@@ -41,6 +41,7 @@ export function createToastRegion({ root, maxVisible = 3, clock } = {}) {
   const review = make('button', { type: 'button', 'data-toast-review': '', 'aria-expanded': 'false' });
   const polite = make('p', { class: 'visually-hidden', role: 'status', 'aria-atomic': 'true' });
   const assertive = make('p', { class: 'visually-hidden', role: 'alert', 'aria-atomic': 'true' });
+  const announcementIDs = new Map([[polite, []], [assertive, []]]);
   const attr = (node, key, value) => {
     if (value === null) { if (node.hasAttribute(key)) node.removeAttribute(key); }
     else if (node.getAttribute(key) !== value) node.setAttribute(key, value);
@@ -71,6 +72,16 @@ export function createToastRegion({ root, maxVisible = 3, clock } = {}) {
   }
   function render(state) {
     if (disposed) return;
+    // Live text belongs to the occurrences that produced it, not to the region
+    // forever. Clear a retired batch without replaying surviving old messages.
+    const current = new Set(state.messages.filter((message) =>
+      message.present && !message.dismissed && !message.expired).map((message) => message.id));
+    for (const [target, ids] of announcementIDs) {
+      if (ids.some((id) => !current.has(id))) {
+        target.replaceChildren();
+        announcementIDs.set(target, []);
+      }
+    }
     const queue = state.messages.filter((message) => message.queued);
     const errors = queue.filter((message) => isError(nodes.get(message.id))).length;
     if (queue.length === 0) reviewing = false;
@@ -151,7 +162,9 @@ export function createToastRegion({ root, maxVisible = 3, clock } = {}) {
       for (const message of fresh) announced.add(message.id);
       // A new occurrence may have the same words. Replace the text node only
       // for new IDs; unrelated mutations never touch this announcement.
-      (priority === 'assertive' ? assertive : polite).replaceChildren(doc.createTextNode(text));
+      const target = priority === 'assertive' ? assertive : polite;
+      announcementIDs.set(target, fresh.map((message) => message.id));
+      target.replaceChildren(doc.createTextNode(text));
       emit('lw-toast-announce', { ids: fresh.map((message) => message.id), priority, text });
     }
   }
