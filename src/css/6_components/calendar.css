@@ -238,7 +238,7 @@
 
   /* Compact cells for tight panels */
   .calendar--compact {
-    --calendar-cell: var(--line-1);
+    --calendar-cell: max(var(--line-1), 24px); /* WCAG 2.5.8 target size */
 
     & td > button {
       font-size: var(--text-xs);
