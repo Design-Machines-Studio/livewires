@@ -317,7 +317,7 @@ Panel size: `--panel-inline-size` (default `min(22rem, 100vw - 1 line)`) and `--
   <div class="calendar">…</div>
 </div>
 
-<!-- One-line cells -->
+<!-- One-line cells, never below 24px -->
 <div class="calendar calendar--compact">…</div>
 ```
 
