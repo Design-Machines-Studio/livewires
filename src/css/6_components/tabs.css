@@ -57,7 +57,10 @@
 
       &:hover {
         color: var(--color-fg);
-        transition: color var(--duration-hover);
+
+        @media (prefers-reduced-motion: no-preference) {
+          transition: color var(--duration-hover);
+        }
       }
 
       &[aria-selected="true"],
@@ -120,7 +123,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .tabs .tab { transition: none; }
     .tabs .panel { animation: none; }
   }
 }
