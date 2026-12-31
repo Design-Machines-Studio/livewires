@@ -37,7 +37,9 @@
     max-inline-size: 100%;
   }
 
-  @container (width < 36rem) {
+  /* Firefox first measures this row about 3.5rem too narrow and keeps the
+     answer, so the limit stays well under the row of a 1024px window. */
+  @container (width < 34rem) {
     .page-header-row {
       flex-direction: column;
       align-items: flex-start;
