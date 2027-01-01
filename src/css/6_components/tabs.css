@@ -87,6 +87,10 @@
       flex: none;
       align-self: center;
       margin-inline-start: auto;
+
+      & :focus-visible {
+        outline-offset: calc(var(--focus-ring-width) * -2);
+      }
     }
 
     & .panel {
