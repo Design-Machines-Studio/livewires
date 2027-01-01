@@ -3,8 +3,11 @@
  *
  * A page title, its lead and the page's actions. The actions share the row
  * with the title and lead and sit on the baseline of the lowest line of text,
- * heading or lead. When the row is too narrow, the actions wrap below.
- * livewires-templ's PageHeaderComponent emits these hooks.
+ * heading or lead. On a phone-width page they drop below the text, aligned
+ * with its start edge. livewires-templ's PageHeaderComponent emits these hooks.
+ *
+ * Mark a record title of more than 60 characters with data-long-title: it
+ * steps down to a size that a sentence can hold.
  *
  * @example
  * <header class="section section-snug">
@@ -27,8 +30,46 @@
     gap: var(--line-05) var(--line-1);
   }
 
+  /* At least 60% of the row and never narrower than the longest word, so the
+     actions drop below before a title breaks inside a word. */
   .page-header-text {
-    flex: 999 1 0;
-    min-inline-size: 60%;
+    flex: 999 1 60%;
+    max-inline-size: 100%;
+  }
+
+  /* Firefox first measures this row about 3.5rem too narrow and keeps the
+     answer, so the limit stays well under the row of a 1024px window. */
+  @container (width < 34rem) {
+    .page-header-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .page-header-text {
+      flex: none;
+      inline-size: 100%;
+    }
+  }
+
+  /* One distance from title to lead, whether or not the header is prose. */
+  .page-header-text > h1:has(+ .lead) {
+    margin-block-end: 0;
+  }
+
+  .page-header-text > h1 + .lead {
+    margin-block: var(--line-025) 0;
+  }
+
+  /* One step below the default h1, and two on a phone. */
+  h1[data-long-title] {
+    font-size: var(--text-3xl);
+    line-height: var(--line-height-3xl);
+    letter-spacing: var(--tracking-3xl);
+
+    @media (width < 40rem) {
+      font-size: var(--text-2xl);
+      line-height: var(--line-height-2xl);
+      letter-spacing: var(--tracking-2xl);
+    }
   }
 }

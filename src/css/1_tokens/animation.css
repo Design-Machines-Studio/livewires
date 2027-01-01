@@ -12,6 +12,18 @@
     --duration-normal: 0.3s;
     --duration-slow: 1s;
 
+    /* What a control does decides how long it takes. Focus, press, selection
+       and validation change at once and use none of these. Something that
+       leaves is always quicker than the same thing arriving. */
+    --duration-hover: 90ms;
+    --duration-change: 120ms;
+    --duration-menu-in: 150ms;
+    --duration-menu-out: 90ms;
+    --duration-dialog-in: 180ms;
+    --duration-dialog-out: 120ms;
+    --duration-drawer-in: 220ms;
+    --duration-drawer-out: 170ms;
+
     /* Easing curves */
     --ease-linear: linear;
     --ease-in: ease-in;

@@ -4,14 +4,19 @@
  * Tab navigation for switching between content panels.
  * Works with ARIA tab pattern for accessibility.
  *
+ * Folder tabs: a full-width rule runs under the row, and the current tab opens
+ * through it into the page. The rule stays when the page below is empty. An
+ * icon goes before the label. One small control, such as an icon button, can
+ * sit at the end of the row in .end.
+ *
  * @example
  * <div class="tabs">
- *   <div class="list" role="tablist">
- *     <button class="tab" role="tab" aria-selected="true">Tab 1</button>
- *     <button class="tab" role="tab">Tab 2</button>
- *   </div>
- *   <div class="panel" role="tabpanel">Content 1</div>
- *   <div class="panel" role="tabpanel" hidden>Content 2</div>
+ *   <nav class="list" aria-label="Meeting">
+ *     <a class="tab" href="…" aria-current="page"><svg class="icon">…</svg>Agenda</a>
+ *     <a class="tab" href="…"><svg class="icon">…</svg>Minutes</a>
+ *     <span class="end"><button class="button--subtle button--small">…</button></span>
+ *   </nav>
+ *   <div class="panel">Content</div>
  * </div>
  */
 
@@ -19,14 +24,22 @@
   .tabs {
     & .list {
       display: flex;
+      align-items: end;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-padding-inline: var(--line-075);
       gap: var(--line-025);
-      border-block-end: var(--line-1px) solid var(--color-border);
+      /* Drawn as a background so the current tab can cover its part of it. */
+      background: linear-gradient(var(--color-border), var(--color-border)) 0 100% / 100% var(--line-1px) no-repeat;
     }
 
     & .tab {
-      position: relative;
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--line-025);
+      white-space: nowrap;
       padding: var(--line-025) var(--line-075);
-      margin-block-end: calc(var(--line-1px) * -1);
 
       background: transparent;
       border: var(--line-1px) solid transparent;
@@ -36,12 +49,18 @@
       font: inherit;
       font-weight: var(--font-medium);
       font-size: var(--text-sm);
+      line-height: var(--line-height-sm);
+      letter-spacing: var(--tracking-sm);
       color: var(--color-muted);
+      text-decoration: none;
       cursor: pointer;
-      transition: color var(--duration-fast);
 
       &:hover {
         color: var(--color-fg);
+
+        @media (prefers-reduced-motion: no-preference) {
+          transition: color var(--duration-hover);
+        }
       }
 
       &[aria-selected="true"],
@@ -49,37 +68,38 @@
         background: var(--color-bg);
         border-color: var(--color-border);
         color: var(--color-fg);
+        font-weight: var(--font-bold);
+        transition: none;
 
-        &::after {
-          content: '';
-          position: absolute;
-          inset-block-end: 0;
-          inset-inline: 0;
-          block-size: calc(var(--line-1px) * 2);
-          background: var(--color-accent);
+        & .icon {
+          color: var(--color-accent);
         }
       }
 
+      /* Inside the tab: the row clips what falls outside it. */
       &:focus-visible {
         outline: var(--focus-ring-width) solid var(--focus-ring-color, var(--color-muted));
-        outline-offset: var(--focus-ring-offset);
+        outline-offset: calc(var(--focus-ring-width) * -2);
+      }
+    }
+
+    & .end {
+      flex: none;
+      align-self: center;
+      margin-inline-start: auto;
+
+      & :focus-visible {
+        outline-offset: calc(var(--focus-ring-width) * -2);
       }
     }
 
     & .panel {
       padding-block-start: var(--line-1);
-      animation: tab-fade-in var(--duration-fast) var(--ease-out);
+      animation: tab-fade-in var(--duration-change) var(--ease-out);
 
       &[hidden] {
         display: none;
       }
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .tabs {
-      & .tab { transition: none; }
-      & .panel { animation: none; }
     }
   }
 
@@ -91,24 +111,22 @@
   /* Variant: Pills */
   .tabs--pills {
     & .list {
-      border-block-end: none;
-      gap: var(--line-025);
+      background: none;
     }
 
     & .tab {
       border: none;
       border-radius: var(--radius-normal);
-      margin-block-end: 0;
 
       &[aria-selected="true"],
       &[aria-current="page"] {
         background: var(--color-subtle);
         color: var(--color-fg);
-
-        &::after {
-          display: none;
-        }
       }
     }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tabs .panel { animation: none; }
   }
 }

@@ -22,7 +22,7 @@
             <section class="stack">
               <header>
                 <h2>Standard tabs</h2>
-                <p>Uses ARIA tab pattern with <code>role="tablist"</code>, <code>role="tab"</code>, and <code>role="tabpanel"</code>.</p>
+                <p>Folder tabs: a rule runs under the whole row and the current tab opens through it into the page. Uses ARIA tab pattern with <code>role="tablist"</code>, <code>role="tab"</code>, and <code>role="tabpanel"</code>.</p>
                 <popup-dialog title="Tabs HTML">
                   <p><a href="#" class="text-sm">Code</a></p>
                   <div slot="body">
@@ -54,7 +54,7 @@
             <section class="stack">
               <header>
                 <h2>Pills variant</h2>
-                <p>Rounded pill-style tabs without the underline indicator.</p>
+                <p>Rounded pill-style tabs without the rule under the row.</p>
                 <popup-dialog title="Pills HTML">
                   <p><a href="#" class="text-sm">Code</a></p>
                   <div slot="body">
@@ -99,6 +99,32 @@
                   <a class="tab" aria-current="page" href="#">Overview</a>
                   <a class="tab" href="#">Details</a>
                   <a class="tab" href="#">History</a>
+                </nav>
+              </div>
+            </section>
+
+            <section class="stack">
+              <header>
+                <h2>Icons and an end control</h2>
+                <p>An icon goes before the label. One small control can sit in <code>.end</code>, at the end of the row. On a narrow screen the row scrolls.</p>
+                <popup-dialog title="Tabs with icons HTML">
+                  <p><a href="#" class="text-sm">Code</a></p>
+                  <div slot="body">
+                    <pre><code>&lt;div class="tabs"&gt;
+  &lt;nav class="list" aria-label="Meeting"&gt;
+    &lt;a class="tab" aria-current="page" href="#"&gt;&lt;svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"&gt;&lt;use href="/icons/phosphor-bold.svg#calendar-blank"/&gt;&lt;/svg&gt;Agenda&lt;/a&gt;
+    &lt;a class="tab" href="#"&gt;&lt;svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"&gt;&lt;use href="/icons/phosphor-bold.svg#users"/&gt;&lt;/svg&gt;People&lt;/a&gt;
+    &lt;span class="end"&gt;&lt;button class="button button--subtle button--icon button--small" type="button" aria-label="Meeting settings"&gt;&lt;svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"&gt;&lt;use href="/icons/phosphor-bold.svg#gear-six"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/span&gt;
+  &lt;/nav&gt;
+&lt;/div&gt;</code></pre>
+                  </div>
+                </popup-dialog>
+              </header>
+              <div class="tabs">
+                <nav class="list" aria-label="Meeting">
+                  <a class="tab" aria-current="page" href="#"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#calendar-blank"/></svg>Agenda</a>
+                  <a class="tab" href="#"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#users"/></svg>People</a>
+                  <span class="end"><button class="button button--subtle button--icon button--small" type="button" aria-label="Meeting settings"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor"><use href="/icons/phosphor-bold.svg#gear-six"/></svg></button></span>
                 </nav>
               </div>
             </section>
